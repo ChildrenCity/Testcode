@@ -18,6 +18,9 @@ return Application::configure(basePath: dirname(__DIR__))
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
         ]);
+
+        // คนที่ login แล้วแต่เปิดหน้า login (middleware 'guest') ให้ส่งไปหน้ารายชื่อพนักงาน
+        $middleware->redirectUsersTo(fn () => route('employees.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
