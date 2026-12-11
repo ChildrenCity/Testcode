@@ -14,7 +14,6 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -23,9 +22,9 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials)) {
-             $request->session()->regenerate();
+            $request->session()->regenerate();
 
-              return redirect()->intended(route('employees.index'));
+            return redirect()->intended(route('employees.index'));
         }
 
         return back()
@@ -33,12 +32,10 @@ class AuthController extends Controller
             ->onlyInput('email');
     }
 
-
     public function showRegister()
     {
         return view('auth.register');
     }
-
 
     public function register(Request $request)
     {
@@ -48,7 +45,6 @@ class AuthController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)],
         ]);
 
-
         $user = User::create($data);
 
         Auth::login($user);
@@ -56,7 +52,6 @@ class AuthController extends Controller
 
         return redirect()->route('employees.index')->with('status', "ยินดีต้อนรับ {$user->name} สมัครสมาชิกเรียบร้อยแล้ว");
     }
-
 
     public function logout(Request $request)
     {

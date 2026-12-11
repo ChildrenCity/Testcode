@@ -37,7 +37,7 @@ class EmployeeSeeder extends Seeder
             DB::table('Employees')->updateOrInsert(
                 ['id' => $i + 1],
                 [
-                    'name' => $name.rand(2,10),
+                    'name' => $name.rand(2, 10),
                     'job_description' => $job,
                     'cnum' => $phone,
                     'email' => $email,
