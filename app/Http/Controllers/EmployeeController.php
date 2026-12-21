@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Employees;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Mpdf\Mpdf;
 
 class EmployeeController extends Controller
@@ -27,11 +28,16 @@ class EmployeeController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'photo' => ['nullable', 'image', 'max:2048'],
             'job_description' => ['required', 'string', 'max:255'],
             'cnum' => ['nullable', 'string', 'max:30'],
             'email' => ['required', 'email', 'max:60'],
             'address' => ['required', 'string', 'max:255'],
         ]);
+
+        $data['photo'] = $request->hasFile('photo')
+            ? $request->file('photo')->store('employees', 'public')
+            : null;
 
         DB::table('Employees')->insert($data + [
             'created_at' => now(),
@@ -51,15 +57,28 @@ class EmployeeController extends Controller
 
     public function update(Request $request, $id)
     {
-        abort_if(! DB::table('Employees')->where('id', $id)->exists(), 404);
+        $employee = DB::table('Employees')->where('id', $id)->first();
+        abort_if(! $employee, 404);
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'photo' => ['nullable', 'image', 'max:2048'],
             'job_description' => ['required', 'string', 'max:255'],
             'cnum' => ['nullable', 'string', 'max:30'],
             'email' => ['required', 'email', 'max:60'],
             'address' => ['required', 'string', 'max:255'],
         ]);
+
+        if ($request->hasFile('photo')) {
+            // มีรูปใหม่ → ลบรูปเก่าทิ้ง แล้วบันทึกรูปใหม่
+            if ($employee->photo) {
+                Storage::disk('public')->delete($employee->photo);
+            }
+            $data['photo'] = $request->file('photo')->store('employees', 'public');
+        } else {
+            // ไม่ได้เลือกรูปใหม่ → ไม่แตะคอลัมน์ photo (รูปเดิมยังอยู่)
+            unset($data['photo']);
+        }
 
         DB::table('Employees')->where('id', $id)->update($data + ['updated_at' => now()]);
 
@@ -70,6 +89,11 @@ class EmployeeController extends Controller
     {
         $employee = DB::table('Employees')->where('id', $id)->first();
         abort_if(! $employee, 404);
+
+        // ลบไฟล์รูปด้วย ไม่งั้นไฟล์จะค้างอยู่ในโฟลเดอร์
+        if ($employee->photo) {
+            Storage::disk('public')->delete($employee->photo);
+        }
 
         DB::table('Employees')->where('id', $id)->delete();
 
@@ -84,7 +108,7 @@ class EmployeeController extends Controller
 
         $mpdf = new Mpdf([
             'mode' => 'utf-8',
-            'format' => 'A4',
+            'format' => 'A4-L', // L = แนวนอน (Landscape) พอใส่ 6 คอลัมน์รวมรูป
             'default_font' => 'garuda',
             'tempDir' => storage_path('app/mpdf'),
         ]);
