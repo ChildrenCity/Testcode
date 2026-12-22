@@ -1,0 +1,82 @@
+=====================================================
+  VS Code Extensions สำหรับโปรเจ็ค Laravel (code-app)
+=====================================================
+
+ก่อนใช้: ถ้า VS Code เปิดอยู่ ให้กด Ctrl+Shift+P แล้วพิมพ์ Reload Window
+
+
+-----------------------------------------------------
+ ติดตั้งใหม่
+-----------------------------------------------------
+
+1. Laravel  (laravel.vscode-laravel)  ตัวทางการของ Laravel
+   - แนะนำชื่อตอนพิมพ์ route('employees.index'), view('Employees.Index'),
+     config(), env()
+   - กด Ctrl + คลิกที่ชื่อ view หรือ route เพื่อเปิดไฟล์นั้น
+   - เตือนเมื่อพิมพ์ชื่อ route หรือ view ที่ไม่มีอยู่จริง
+   - ระบายสีโค้ด Blade (@if, @foreach, {{ }})
+
+2. Blade Formatter  (shufo.vscode-blade-formatter)
+   - จัดย่อหน้าไฟล์ .blade.php ให้เป็นระเบียบ
+   - วิธีใช้: เปิดไฟล์ blade แล้วกด Shift + Alt + F
+     ถ้ามีให้เลือก formatter ให้เลือก Blade Formatter
+
+3. Tailwind CSS IntelliSense  (bradlc.vscode-tailwindcss)
+   - แนะนำชื่อ class ของ Tailwind ขณะพิมพ์ เช่น bg-, text-, p-
+   - เอาเมาส์ชี้ที่ class จะเห็น CSS จริงของ class นั้น
+
+4. DotENV  (mikestead.dotenv)
+   - ระบายสีไฟล์ .env ให้อ่านง่าย (ไฟล์ตั้งค่า DB_DATABASE, DB_USERNAME ฯลฯ)
+
+5. Database Client  (cweijan.vscode-mysql-client2)
+   - เปิดดูและแก้ข้อมูลในตาราง Employees ได้ใน VS Code
+     ไม่ต้องสลับไปที่ phpMyAdmin
+   - วิธีเชื่อม (ต้องเปิด MySQL ใน XAMPP ไว้ก่อน):
+       คลิกไอคอนฐานข้อมูลที่แถบซ้าย -> กด + -> เลือก MySQL
+       Host     : 127.0.0.1
+       Port     : 3306
+       Username : root
+       Password : (เว้นว่าง ถ้าไม่ได้ตั้งไว้)
+       Database : test
+   - ติดตั้ง Database Client JDBC (cweijan.dbclient-jdbc) มาด้วยอัตโนมัติ
+     เป็นส่วนเสริมของตัวนี้ ไม่ต้องตั้งค่าอะไร
+
+
+-----------------------------------------------------
+ มีอยู่แล้ว ใช้กับโปรเจ็คนี้ได้
+-----------------------------------------------------
+
+6. PHP Intelephense  (bmewburn.vscode-intelephense-client)
+   - แนะนำโค้ด PHP เช่น DB::table()->where()->first()
+   - ฟ้องเส้นแดงเมื่อโค้ดผิด เช่น ลืม ; หรือ } (เจอก่อนเปิดเว็บ)
+   - กด Ctrl + คลิกที่ชื่อ class หรือ method เพื่อไปที่ไฟล์นั้น
+   - F2 = เปลี่ยนชื่อตัวแปรทุกที่ในครั้งเดียว
+
+7. Prettier  (esbenp.prettier-vscode)
+   - จัดรูปแบบไฟล์ JS, CSS, JSON
+
+8. ESLint  (dbaeumer.vscode-eslint)
+   - ตรวจหาจุดผิดในโค้ด JavaScript
+
+9. Auto Rename Tag  (formulahendry.auto-rename-tag)
+   - แก้ชื่อแท็กเปิด เช่น <div> แล้วแท็กปิด </div> เปลี่ยนตามให้เอง
+
+10. Auto Close Tag  (formulahendry.auto-close-tag)
+   - พิมพ์ <td> แล้วจะได้ </td> มาให้เอง
+
+11. Path Intellisense  (christian-kohler.path-intellisense)
+   - แนะนำชื่อไฟล์และโฟลเดอร์ตอนพิมพ์ path
+
+12. GitLens  (eamodio.gitlens)
+   - ดูว่าใครแก้บรรทัดไหน เมื่อไร (ใช้ได้เมื่อโปรเจ็คเป็น git แล้ว)
+
+
+-----------------------------------------------------
+ คีย์ลัดที่ใช้บ่อย
+-----------------------------------------------------
+ Ctrl + P            ค้นหาและเปิดไฟล์ตามชื่อ
+ Ctrl + Shift + F    ค้นหาข้อความในทุกไฟล์
+ Ctrl + คลิก         ไปที่ไฟล์หรือ function ที่ถูกเรียก
+ Shift + Alt + F     จัดรูปแบบโค้ด
+ Ctrl + /            comment / ยกเลิก comment
+ Ctrl + `            เปิด Terminal (ใช้รัน php artisan serve)
